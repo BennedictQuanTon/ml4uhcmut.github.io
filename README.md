@@ -1,6 +1,6 @@
 # AITech Lab Website
 
-This repository contains the source code for the AITech Lab website - a Next.js 15 TypeScript website with App Router for the research team at Ho Chi Minh City University of Technology (HCMUT).
+The lab's website is now at [aitechlab-ml4u.site](https://aitechlab-ml4u.site/). GitHub Pages redirects visitors there. The Next.js 15 project below is kept for reference and local development.
 
 > **Note**: This is a highly personalized project tailored specifically for our research team's needs and is not intended as a general-purpose template that can be easily modified for other uses.
 
@@ -229,18 +229,11 @@ Place member profile photos in `public/images/members/` folder with a descriptiv
 - For project images, maintain a consistent aspect ratio (16:9 or 4:3 recommended)
 - When removing a project or team member, also remove the corresponding image
 
-## Deploying to GitHub Pages
+## GitHub Pages redirects
 
-This website has been configured for static site generation and deployment to GitHub Pages. The Next.js configuration has been specifically modified to support static export for GitHub Pages hosting. The deployment workflow is defined in `.github/workflows/deploy.yml`.
+[The Pages workflow](.github/workflows/deploy.yml) builds lightweight HTML redirects for the home page, publications, projects, team, contact and recruitment. It also keeps the original image URLs and favicon available. Pull requests only build the site. Publishing is limited to `main` in `ml4uhcmut/ml4uhcmut.github.io`.
 
-### Next.js Static Export Configuration
-
-The Next.js configuration has been customized to:
-
-- Generate static HTML/CSS/JS files without server-side rendering requirements
-- Configure proper base paths and asset prefixes for GitHub Pages hosting
-- Handle routing for static deployment
-- Ensure all internal links work correctly in the GitHub Pages environment
+To preview the HTML, run `node scripts/build-redirects.mjs <empty-directory>` with the path to an empty directory. No package installation is needed. The script preserves search parameters and fragments in the browser, maps `/recruit#open-roles` to `/recruit/#roles` and provides an immediate HTML redirect when JavaScript is disabled.
 
 ## Additional Information
 
